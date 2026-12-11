@@ -4,6 +4,12 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # Patch and minor updates only. A new major version is rarely compatible (a package's next major usually needs the
+      # next .NET), so it waits for a deliberate upgrade.
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-major"
     groups:
       npm-updates:
         patterns: ['*']
@@ -14,6 +20,12 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # Patch and minor updates only. A new major version is rarely compatible (a package's next major usually needs the
+      # next .NET), so it waits for a deliberate upgrade.
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-major"
     groups:
       actions-updates:
         patterns: ['*']
